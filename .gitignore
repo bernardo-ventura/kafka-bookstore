@@ -72,3 +72,6 @@ log/
 # Kafka local data (se rodar Kafka local)
 kafka-logs/
 zookeeper/
+
+# local files
+local/
