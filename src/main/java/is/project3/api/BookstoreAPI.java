@@ -72,6 +72,69 @@ public class BookstoreAPI {
             }
         });
         
+        // ===== POST ENDPOINTS (Add data) =====
+        
+        app.post("/countries", ctx -> {
+            Map<String, Object> body = ctx.bodyAsClass(Map.class);
+            String countryName = (String) body.get("country_name");
+            
+            if (countryName == null || countryName.trim().isEmpty()) {
+                ctx.status(400).json(Map.of("error", "country_name is required"));
+                return;
+            }
+            
+            String sql = String.format(
+                "INSERT INTO countries (country_name) VALUES ('%s')",
+                countryName.replace("'", "''")
+            );
+            
+            int result = DatabaseUtils.executeInsert(sql);
+            if (result >= 0) {
+                ctx.status(201).json(Map.of(
+                    "message", "Country added successfully",
+                    "country_name", countryName
+                ));
+            } else {
+                ctx.status(500).json(Map.of("error", "Failed to add country"));
+            }
+        });
+        
+        app.post("/books", ctx -> {
+            Map<String, Object> body = ctx.bodyAsClass(Map.class);
+            String title = (String) body.get("title");
+            String author = (String) body.get("author");
+            String isbn = (String) body.get("isbn");
+            String genre = (String) body.get("genre");
+            
+            if (title == null || title.trim().isEmpty()) {
+                ctx.status(400).json(Map.of("error", "title is required"));
+                return;
+            }
+            if (author == null || author.trim().isEmpty()) {
+                ctx.status(400).json(Map.of("error", "author is required"));
+                return;
+            }
+            
+            String sql = String.format(
+                "INSERT INTO books (title, author, isbn, genre) VALUES ('%s', '%s', '%s', '%s')",
+                title.replace("'", "''"),
+                author.replace("'", "''"),
+                isbn != null ? isbn.replace("'", "''") : "",
+                genre != null ? genre.replace("'", "''") : "General"
+            );
+            
+            int result = DatabaseUtils.executeInsert(sql);
+            if (result >= 0) {
+                ctx.status(201).json(Map.of(
+                    "message", "Book added successfully",
+                    "title", title,
+                    "author", author
+                ));
+            } else {
+                ctx.status(500).json(Map.of("error", "Failed to add book"));
+            }
+        });
+        
         // ===== STATISTICS ENDPOINTS (Kafka Topics) =====
         
         // Req 5: Revenue per book

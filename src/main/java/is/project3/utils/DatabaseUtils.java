@@ -48,4 +48,25 @@ public class DatabaseUtils {
         List<Map<String, Object>> results = executeQuery(query);
         return results.isEmpty() ? null : results.get(0);
     }
+    
+    public static boolean executeUpdate(String sql) {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate(sql);
+            return true;
+        } catch (SQLException e) {
+            System.err.println("Database update error: " + e.getMessage());
+            return false;
+        }
+    }
+    
+    public static int executeInsert(String sql) {
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement()) {
+            return stmt.executeUpdate(sql, Statement.RETURN_GENERATED_KEYS);
+        } catch (SQLException e) {
+            System.err.println("Database insert error: " + e.getMessage());
+            return -1;
+        }
+    }
 }
