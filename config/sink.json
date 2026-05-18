@@ -1,18 +1,21 @@
 {
     "name": "jdbc-postgresql-sink-bookstore",
     "config": {
-        "connection.url": "jdbc:postgresql://database:5432/project3?user=postgres&password=nopass",
+        "connection.url": "jdbc:postgresql://database:5432/project3",
+        "connection.user": "postgres",
+        "connection.password": "nopass",
         "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
         "dialect.name": "PostgreSqlDatabaseDialect",
         "tasks.max": "1",
-        "topics": "RevenuePerBookTopic,ExpensesPerBookTopic,ProfitPerBookTopic,TotalRevenueTopic,TotalExpensesTopic,TotalProfitTopic,AveragePurchasePerBookTopic,AveragePurchaseAllTopic,HighestProfitBookTopic,RevenueLastHourTopic,ExpensesLastHourTopic,ProfitLastHourTopic,HighestSalesCountryPerBookTopic",
-        "auto.create": "true",
-        "insert.mode": "upsert",
-        "pk.mode": "record_value",
-        "pk.fields": "id",
+        "topics": "revenue-per-book-topic,expenses-per-book-topic,profit-per-book-topic,total-revenue-topic,total-expenses-topic,total-profit-topic,average-purchase-per-book-topic,average-purchase-all-topic,highest-profit-book-topic,revenue-last-hour-topic,expenses-last-hour-topic,profit-last-hour-topic,highest-sales-country-per-book-topic",
+        "auto.create": "false",
+        "insert.mode": "insert",
+        "pk.mode": "none",
         "key.converter": "org.apache.kafka.connect.storage.StringConverter",
         "value.converter": "org.apache.kafka.connect.json.JsonConverter",
-        "key.converter.schemas.enable": "true",
-        "value.converter.schemas.enable": "true"
+        "value.converter.schemas.enable": "false",
+        "transforms": "flatten",
+        "transforms.flatten.type": "org.apache.kafka.connect.transforms.Flatten$Value",
+        "transforms.flatten.delimiter": "_"
     }
 }
