@@ -1,0 +1,14 @@
+{
+    "name": "jdbc-source-bookstore",
+    "config": {
+        "connector.class": "io.confluent.connect.jdbc.JdbcSourceConnector",
+        "connection.url": "jdbc:postgresql://database:5432/project3",
+        "connection.user": "postgres",
+        "connection.password": "nopass",
+        "dialect.name": "PostgreSqlDatabaseDialect",
+        "mode": "bulk",
+        "query": "SELECT country_id as id, country_name as name, 'country' as type FROM countries UNION ALL SELECT book_id as id, title as name, 'book' as type FROM books;",
+        "poll.interval.ms": "60000",
+        "topic.prefix": "BookstoreDBInfo"
+    }
+}
